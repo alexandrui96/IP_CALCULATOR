@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IP Calc Pro</title>
+    <meta
+      name="description"
+      content="Modern IPv4 calculator with subnet, host, and network analysis."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-wrap">
+          <div class="brand-mark">IP</div>
+          <div>
+            <p class="eyebrow">Network Toolkit</p>
+            <h1>IP Calc Pro</h1>
+          </div>
+        </div>
+        <button id="resetBtn" class="secondary-btn" type="button">Reset</button>
+      </header>
+
+      <main class="grid-layout">
+        <section class="panel input-panel">
+          <div class="panel-header">
+            <span class="panel-badge">Calculator</span>
+            <h2>IPv4 Breakdown</h2>
+          </div>
+
+          <div class="field-group">
+            <label for="ipAddress">IPv4 Address</label>
+            <input id="ipAddress" type="text" value="" spellcheck="false" />
+          </div>
+
+          <div class="field-row two-up">
+            <div class="field-group">
+              <label for="prefix">CIDR Prefix</label>
+              <input id="prefix" type="number" min="0" max="32" value="" placeholder="e.g. 24" />
+            </div>
+            <div class="field-group">
+              <label for="subnetMask">Subnet Mask</label>
+              <input id="subnetMask" type="text" value="" placeholder="e.g. 255.255.255.0" spellcheck="false" />
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button id="calculateBtn" class="primary-btn" type="button">Calculate</button>
+            <button id="copySummaryBtn" class="secondary-btn" type="button">Copy Summary</button>
+          </div>
+
+          <div class="examples">
+            <span>Examples:</span>
+            <button class="example-btn" type="button" data-ip="192.168.1.10" data-prefix="24">Home LAN</button>
+            <button class="example-btn" type="button" data-ip="10.0.0.8" data-prefix="8">Private A</button>
+            <button class="example-btn" type="button" data-ip="172.16.45.20" data-prefix="20">Private B</button>
+            <button class="example-btn" type="button" data-ip="8.8.8.8" data-prefix="32">Public DNS</button>
+            <button class="example-btn wildcard-btn" type="button" data-ip="10.5.0.25" data-mask="255.255.0.255">Wildcard</button>
+          </div>
+        </section>
+
+        <section class="panel results-panel">
+          <div class="panel-header">
+            <span class="panel-badge success">Summary</span>
+            <h2>Network Details</h2>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card accent">
+              <span class="stat-label">Network / Base</span>
+              <strong id="networkValue">192.168.1.0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Broadcast / Max</span>
+              <strong id="broadcastValue">192.168.1.255</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Pattern / Range</span>
+              <strong id="firstUsableValue">192.168.1.1</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">First / Last</span>
+              <strong id="lastUsableValue">192.168.1.254</strong>
+            </article>
+          </div>
+
+          <div class="details-grid">
+            <div class="detail-card">
+              <span>Mask</span>
+              <strong id="maskValue">255.255.255.0</strong>
+            </div>
+            <div class="detail-card">
+              <span>Wildcard</span>
+              <strong id="wildcardValue">0.0.0.255</strong>
+            </div>
+            <div class="detail-card">
+              <span>Usable Hosts</span>
+              <strong id="usableHostsValue">254</strong>
+            </div>
+            <div class="detail-card">
+              <span>Total Hosts</span>
+              <strong id="totalHostsValue">256</strong>
+            </div>
+            <div class="detail-card">
+              <span>Address Class</span>
+              <strong id="classValue">C</strong>
+            </div>
+            <div class="detail-card">
+              <span>Type</span>
+              <strong id="typeValue">Private</strong>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <section class="panel detail-panel">
+        <div class="panel-header">
+          <span class="panel-badge">Binary</span>
+          <h2>Address Matrix</h2>
+        </div>
+
+        <div class="binary-grid">
+          <div class="binary-card">
+            <label>IP Address</label>
+            <div id="binaryIp" class="binary-value">11000000.10101000.00000001.00101010</div>
+          </div>
+          <div class="binary-card">
+            <label>Subnet Mask</label>
+            <div id="binaryMask" class="binary-value">11111111.11111111.11111111.00000000</div>
+          </div>
+          <div class="binary-card">
+            <label>Network</label>
+            <div id="binaryNetwork" class="binary-value">11000000.10101000.00000001.00000000</div>
+          </div>
+          <div class="binary-card">
+            <label>Broadcast</label>
+            <div id="binaryBroadcast" class="binary-value">11000000.10101000.00000001.11111111</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <template id="toastTemplate">
+      <div class="toast">Copied</div>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
